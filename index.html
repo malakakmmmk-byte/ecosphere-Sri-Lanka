@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EcoSphere Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #1b7a4a;
+      --primary-light: #e4f4ec;
+      --dark: #123326;
+      --text: #333333;
+      --bg: #f5f7f9;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background-color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--dark);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      margin-bottom: 1.75rem;
+      max-width: 32rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: #16633c;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-light);
+    }
+
+    .hero-mock {
+      background: radial-gradient(circle at top left, #d0f0de, #f0f5f2);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .hero-card {
+      background-color: var(--white);
+      border-radius: 1rem;
+      padding: 1rem;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .hero-card-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+    }
+
+    .hero-chip {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background-color: var(--primary-light);
+      font-size: 0.75rem;
+      color: var(--primary);
+      margin-top: 0.4rem;
+    }
+
+    .section {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--dark);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      max-width: 26rem;
+      color: #666666;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--white);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.04);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+      color: #555555;
+    }
+
+    .card-list {
+      list-style: disc;
+      padding-left: 1.1rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-footer-text {
+      font-size: 0.8rem;
+      color: #666666;
+    }
+
+    .ghost-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      color: var(--primary);
+    }
+
+    .ghost-link::after {
+      content: "→";
+      margin-left: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    /* Media cards */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .media-card {
+      border-radius: 0.9rem;
+      padding: 1rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.25), transparent);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .media-platform {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.35rem;
+    }
+
+    .media-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .media-text {
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .media-link {
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background-color: rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    .media-link::after {
+      content: "↗";
+      margin-left: 0.3rem;
+      font-size: 0.85rem;
+    }
+
+    .media-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4); }
+    .media-tt { background: radial-gradient(circle at top, #69c9d0, #000000); }
+    .media-li { background: linear-gradient(135deg, #0077b5, #004471); }
+    .media-fb { background: linear-gradient(135deg, #1877f2, #0f4aa1); }
+
+    /* Footer */
+    footer {
+      background-color: #0c1412;
+      color: #e0e5e2;
+      padding: 2.25rem 0 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li + li {
+      margin-top: 0.25rem;
+    }
+
+    .footer-links a {
+      color: #cfd7d2;
+      font-size: 0.85rem;
+    }
+
+    .footer-bottom {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: #77827c;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-mock {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none; /* keep simple for mockup */
+      }
+      .hero {
+        padding-top: 2rem;
+      }
+      .grid-3,
+      .grid-2,
+      .media-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">EcoSphere Solutions</div>
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#media">Media</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-tag">Hybrid sustainable solutions</div>
+        <h1>Data-driven sustainable living made simple</h1>
+        <p>
+          EcoSphere Solutions connects eco-friendly consumer products with smart digital tools
+          to help individuals and small businesses understand, measure, and improve their environmental impact.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Explore EcoHome Kits</a>
+          <a href="#products" class="btn btn-outline">Discover EcoTrack App</a>
+        </div>
+      </div>
+      <div class="hero-mock">
+        <div class="hero-card">
+          <div class="hero-card-title">EcoTrack Mobile App</div>
+          <p>Track your carbon footprint across energy, transport, and food with simple daily inputs and visual progress.</p>
+          <span class="hero-chip">Carbon tracking • Tips • Goals</span>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-title">EcoHome Starter Kit</div>
+          <p>Curated reusable essentials, compostable cleaning products, and energy-saving tools in one easy bundle.</p>
+          <span class="hero-chip">Household • Ready to use</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & mission -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">About EcoSphere</h2>
+        </div>
+        <p class="section-subtitle">
+          A forward-thinking company at the intersection of sustainable consumer products, digital innovation, and data intelligence, focused on making responsible living accessible and actionable.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Mission</div>
+          <div class="card-title">Reduce environmental footprints</div>
+          <p class="card-subtitle">
+            Helping individuals and small businesses adopt affordable, practical, and data-driven sustainability solutions that fit real-world lifestyles and constraints.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Business model</div>
+          <div class="card-title">Integrated hybrid approach</div>
+          <p class="card-subtitle">
+            Direct-to-consumer product sales, subscription-based digital services, and tailored sustainability packages for SMEs.
+          </p>
+          <p class="card-footer-text">D2C • Subscriptions • B2B toolkits</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Impact</div>
+          <div class="card-title">From intent to action</div>
+          <p class="card-subtitle">
+            Transforming sustainability from a vague aspiration into a structured, trackable, and rewarding journey using transparent data and feedback.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product lines -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Product lines</h2>
+        </div>
+        <p class="section-subtitle">
+          Three connected offerings that support households, individuals, and small businesses at different stages of their sustainability journey.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <!-- EcoHome Starter Kits -->
+        <div class="card">
+          <div class="card-tag">Product 1</div>
+          <div class="card-title">EcoHome Starter Kits</div>
+          <p class="card-subtitle">
+            Physical bundles for households aiming to adopt sustainable living practices without research overload.
+          </p>
+          <ul class="card-list">
+            <li>Reusable kitchen and bathroom essentials</li>
+            <li>Compostable cleaning products</li>
+            <li>Energy-saving tools (LED bulbs, smart power strips)</li>
+          </ul>
+          <p class="card-footer-text">
+            Easy, affordable entry point to eco-conscious living with minimal lifestyle disruption.
+          </p>
+          <a href="#contact" class="ghost-link">Learn more</a>
+        </div>
+
+        <!-- EcoTrack App -->
+        <div class="card">
+          <div class="card-tag">Product 2</div>
+          <div class="card-title">EcoTrack Mobile App</div>
+          <p class="card-subtitle">
+            A subscription-based mobile app that helps users monitor and reduce their carbon footprint using data insights.
+          </p>
+          <ul class="card-list">
+            <li>Carbon footprint tracking (energy, transport, food)</li>
+            <li>Personalized sustainability tips and nudges</li>
+            <li>Monthly progress reports and goal setting</li>
+          </ul>
+          <p class="card-footer-text">
+            Turns sustainability into measurable, achievable daily actions.
+          </p>
+          <a href="#media" class="ghost-link">View app content</a>
+        </div>
+
+        <!-- GreenBiz Toolkit -->
+        <div class="card">
+          <div class="card-tag">Product 3</div>
+          <div class="card-title">GreenBiz Toolkit</div>
+          <p class="card-subtitle">
+            A combined product and service offering that enables SMEs to improve operational sustainability and brand reputation.
+          </p>
+          <ul class="card-list">
+            <li>Sustainability audit templates</li>
+            <li>Eco-friendly office supply bundles</li>
+            <li>Branding materials and “Green Certified” badges</li>
+          </ul>
+          <p class="card-footer-text">
+            Simple, cost-effective solutions for businesses under budget and time pressure.
+          </p>
+          <a href="#contact" class="ghost-link">Book a consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owned media -->
+  <section class="section" id="media">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Owned media channels</h2>
+        </div>
+        <p class="section-subtitle">
+          Platform-specific content designed around how key audiences discover, learn about, and engage with sustainability.
+        </p>
+      </div>
+
+      <div class="media-grid">
+        <!-- Instagram -->
+        <div class="media-card media-ig">
+          <div class="media-platform">Instagram</div>
+          <div class="media-title">Visual stories for EcoHome & EcoTrack</div>
+          <p class="media-text">
+            Highly visual content showcasing sustainable lifestyles, product use, and quick educational posts.
+          </p>
+          <a class="media-link" href="https://www.instagram.com/ecosphere_solutions_ddm_20" target="_blank" rel="noopener">
+            Visit profile
+          </a>
+        </div>
+
+        <!-- TikTok -->
+        <div class="media-card media-tt">
+          <div class="media-platform">TikTok</div>
+          <div class="media-title">Short-form tips & challenges</div>
+          <p class="media-text">
+            Bite-sized sustainability tips, gamified challenges, and app feature demos for younger, mobile-first users.
+          </p>
+          <a class="media-link" href="https://www.tiktok.com/@ecosphere.solutio4" target="_blank" rel="noopener">
+            Visit profile
+          </a>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="media-card media-li">
+          <div class="media-platform">LinkedIn</div>
+          <div class="media-title">Insights for GreenBiz Toolkit</div>
+          <p class="media-text">
+            Case studies, sustainability insights, and SME-focused content to build credibility and trust.
+          </p>
+          <a class="media-link" href="https://www.linkedin.com/in/ecosphere-solutions-96a6593a2" target="_blank" rel="noopener">
+            Visit profile
+          </a>
+        </div>
+
+        <!-- Facebook -->
+        <div class="media-card media-fb">
+          <div class="media-platform">Facebook</div>
+          <div class="media-title">Community & long-form updates</div>
+          <p class="media-text">
+            Groups, events, and informative posts aimed at household decision-makers and small business owners.
+          </p>
+          <a class="media-link" href="https://www.facebook.com/share/1C6LGomHAU/?mibextid=wwXIfr" target="_blank" rel="noopener">
+            Visit page
+          </a>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.75rem;">
+        <a href="https://malakakmmmk-byte.github.io/EcoSphere-Solutions/" target="_blank" rel="noopener" class="btn btn-outline">
+          Visit full website mockup
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Get in touch</h2>
+        </div>
+        <p class="section-subtitle">
+          Interested in partnering, piloting EcoTrack, or adopting EcoHome and GreenBiz solutions? Share your details and preferred use case.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <form>
+            <div style="margin-bottom: 0.75rem;">
+              <label for="name" style="font-size: 0.85rem; display:block; margin-bottom:0.25rem;">Name</label>
+              <input id="name" type="text" placeholder="Your name"
+                     style="width:100%; padding:0.6rem 0.75rem; border-radius:0.5rem; border:1px solid #d0d7dd; font-size:0.9rem;">
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+              <label for="email" style="font-size: 0.85rem; display:block; margin-bottom:0.25rem;">Email</label>
+              <input id="email" type="email" placeholder="you@example.com"
+                     style="width:100%; padding:0.6rem 0.75rem; border-radius:0.5rem; border:1px solid #d0d7dd; font-size:0.9rem;">
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+              <label for="type" style="font-size: 0.85rem; display:block; margin-bottom:0.25rem;">I am interested in</label>
+              <select id="type"
+                      style="width:100%; padding:0.6rem 0.75rem; border-radius:0.5rem; border:1px solid #d0d7dd; font-size:0.9rem;">
+                <option>EcoHome Starter Kits</option>
+                <option>EcoTrack Mobile App</option>
+                <option>GreenBiz Toolkit</option>
+                <option>Multiple products</option>
+              </select>
+            </div>
+            <div style="margin-bottom: 0.9rem;">
+              <label for="message" style="font-size: 0.85rem; display:block; margin-bottom:0.25rem;">Message</label>
+              <textarea id="message" rows="4" placeholder="Tell us briefly about your goals..."
+                        style="width:100%; padding:0.6rem 0.75rem; border-radius:0.5rem; border:1px solid #d0d7dd; font-size:0.9rem;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Contact</div>
+          <div class="card-title">EcoSphere Solutions</div>
+          <p class="card-subtitle">
+            Use this mockup section to showcase basic contact details, support hours, or a short FAQ link for your real implementation.
+          </p>
+          <p class="card-footer-text">
+            For a live deployment, connect this form to your preferred email service, CRM, or automation workflow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">EcoSphere Solutions</div>
+          <p>
+            Sustainable consumer products, digital tools, and B2B toolkits helping people and businesses move toward low-impact lifestyles and responsible operations.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Explore</div>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#media">Media</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/ecosphere_solutions_ddm_20" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@ecosphere.solutio4" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.linkedin.com/in/ecosphere-solutions-96a6593a2" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.facebook.com/share/1C6LGomHAU/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> EcoSphere Solutions. All rights reserved.</span>
+        <div class="social-row">
+          <span>Instagram</span>
+          <span>•</span>
+          <span>TikTok</span>
+          <span>•</span>
+          <span>LinkedIn</span>
+          <span>•</span>
+          <span>Facebook</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
